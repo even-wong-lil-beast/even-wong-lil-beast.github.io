@@ -876,8 +876,54 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 
-/* ---------- Static mode (no backend, localStorage only) ---------- */
-const cloudReady=false;
+/* ---------- Shared-cloud bridge (hidden iframe + postMessage relay) ----------
+   The cloud data plane allowlists only its own origin, so a hidden iframe of
+   the app origin (which runs the same public RLS policies) relays requests.
+   If the bridge fails (offline / platform change), everything falls back to
+   localStorage so the site never breaks. */
+const FP=(function(){
+  const CLOUD_URL='https://little-beast-planet.app.workbuddy.host/?sharecode=X5R7JZXWDC&embed=bridge';
+  const CLOUD_ORIGIN='https://little-beast-planet.app.workbuddy.host';
+  let rid=0,ifr=null,done=false,up=false;
+  const pend=new Map();
+  const readyP=new Promise(res=>{
+    const finish=v=>{ if(!done){done=true;up=v;res(v);} };
+    try{
+      ifr=document.createElement('iframe');
+      ifr.src=CLOUD_URL;
+      ifr.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0';
+      ifr.setAttribute('aria-hidden','true');
+      ifr.setAttribute('title','shared-data-bridge');
+      window.addEventListener('message',ev=>{
+        if(ev.origin!==CLOUD_ORIGIN)return;
+        const m=ev.data; if(!m)return;
+        if(m.type==='fp-ready')finish(true);
+        else if(m.type==='fp-response'&&pend.has(m.id)){
+          const p=pend.get(m.id); pend.delete(m.id);
+          m.error?p.reject(new Error(m.error)):p.resolve(m.data);
+        }
+      });
+      document.body.appendChild(ifr);
+      setTimeout(()=>finish(false),9000);
+    }catch(e){ finish(false); }
+  });
+  async function call(action,payload){
+    if(!await readyP)throw new Error('cloud bridge unavailable');
+    const id=++rid;
+    return await new Promise((resolve,reject)=>{
+      pend.set(id,{resolve,reject});
+      try{ ifr.contentWindow.postMessage({type:'fp-request',id,action,payload:payload||{}},'*'); }
+      catch(e){ pend.delete(id); reject(e); return; }
+      setTimeout(()=>{ if(pend.has(id)){pend.delete(id);reject(new Error('cloud timeout'));} },20000);
+    });
+  }
+  return { call, readyP, isUp:()=>up };
+})();
+(async()=>{
+  const up=await FP.readyP;
+  if(up) toast('✦ 已连接云端共享 · 留言祝福全员互通');
+  else toast('⚠ 云端暂不可用 · 数据保存在本机浏览器');
+})();
 
 /* ---------- Toast ---------- */
 let toastTimer;
@@ -1043,11 +1089,18 @@ let galFilter='all',galVisible=[],fanPhotos=[];
 const galGrid=$('#galGrid');
 
 const GAL_KEY='ew_gallery';
+function fanRowsLocal(){
+  try{ return JSON.parse(localStorage.getItem(GAL_KEY)||'[]'); }catch(e){ return []; }
+}
+function mapFanRows(rows){
+  return (rows||[]).filter(r=>r&&r.image_url).map(r=>({cat:'fan',url:r.image_url,title:r.caption||'粉丝上传',desc:`由 ${r.name||'一位小野兽'} 上传分享`,fan:true}));
+}
 function loadFanPhotos(){
-  try{
-    const rows=JSON.parse(localStorage.getItem(GAL_KEY)||'[]');
-    fanPhotos=rows.map(r=>({cat:'fan',url:r.image_url,title:r.caption||'粉丝上传',desc:`由 ${r.name||'一位小野兽'} 上传分享`,fan:true}));
-  }catch(e){ fanPhotos=[]; }
+  FP.call('gal.list').then(rows=>{
+    fanPhotos=mapFanRows(rows); renderGallery();
+  }).catch(()=>{
+    fanPhotos=mapFanRows(fanRowsLocal()); renderGallery();
+  });
 }
 function renderGallery(){
   const all=[...fanPhotos.map((p,i)=>({...p,_i:'fan'+i})),...PHOTOS.map((p,i)=>({...p,_i:'off'+i}))];
@@ -1080,11 +1133,20 @@ $('#galUpload').addEventListener('change',async function(e){
     const dataUrl=await compressImage(file,1400,0.82);
     const name=(prompt('你的昵称（可选）','')||'一位小野兽').slice(0,20);
     const caption=(prompt('给这张图起个名字（可选）','')||'我的小野兽收藏').slice(0,40);
-    const rows=JSON.parse(localStorage.getItem(GAL_KEY)||'[]');
-    rows.unshift({name,caption,category:'fan',image_url:dataUrl,created_at:new Date().toISOString()});
-    if(rows.length>40) rows.length=40;
-    localStorage.setItem(GAL_KEY,JSON.stringify(rows));
-    toast('✦ 上传成功（保存在当前浏览器）');
+    let cloudOK=false;
+    if(await FP.readyP){
+      try{ await FP.call('gal.create',{name,caption,category:'fan',image_url:dataUrl}); cloudOK=true; }
+      catch(err){ console.warn('cloud upload failed, fallback local',err); }
+    }
+    if(cloudOK){
+      toast('✦ 上传成功 · 所有访客都能看到啦');
+    }else{
+      const rows=fanRowsLocal();
+      rows.unshift({name,caption,category:'fan',image_url:dataUrl,created_at:new Date().toISOString()});
+      if(rows.length>40) rows.length=40;
+      localStorage.setItem(GAL_KEY,JSON.stringify(rows));
+      toast('✦ 上传成功（保存在当前浏览器）');
+    }
     loadFanPhotos(); galFilter='all';
     $$('.tab',$('#galTabs')).forEach(t=>t.classList.toggle('active',t.dataset.cat==='all'));
     renderGallery();
@@ -1347,24 +1409,40 @@ function renderMsgs(){
   }));
 }
 const MSG_KEY='ew_messages';
-function loadMsgs(){
+function msgsLocal(){
   try{
     let rows=JSON.parse(localStorage.getItem(MSG_KEY)||'[]');
     rows=rows.filter(r=>Date.now()-parseTs(r)<60*DAY);
-    localStorage.setItem(MSG_KEY,JSON.stringify(rows));
-    allMsgs=rows; renderMsgs();
-  }catch(e){ console.warn('load messages failed',e); }
+    return rows;
+  }catch(e){ return []; }
+}
+function loadMsgs(){
+  allMsgs=msgsLocal(); renderMsgs();   // 先本地渲染，避免白屏
+  FP.call('msg.list').then(rows=>{
+    allMsgs=(rows||[]).filter(r=>Date.now()-parseTs(r)<60*DAY);
+    renderMsgs();
+    if(FP.isUp()) localStorage.setItem(MSG_KEY,JSON.stringify(allMsgs.slice(0,60)));
+  }).catch(()=>{ /* 保持本地数据 */ });
 }
 $('#msgForm').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('#msgName').value.trim(),text=$('#msgText').value.trim();
   if(!name||!text)return;
-  try{
-    const rows=JSON.parse(localStorage.getItem(MSG_KEY)||'[]');
-    rows.push({id:Date.now(),name,content:text,created_at:new Date().toISOString()});
-    localStorage.setItem(MSG_KEY,JSON.stringify(rows));
-    e.target.reset(); toast('✦ 你的话已留在这颗星球上'); loadMsgs();
-  }catch(err){ toast('留言失败：'+(err.message||'请稍后再试')); }
+  (async()=>{
+    if(await FP.readyP){
+      try{
+        await FP.call('msg.create',{name,content:text});
+        e.target.reset(); toast('✦ 你的话已留在星球上 · 所有访客都能看到'); loadMsgs();
+        return;
+      }catch(err){ console.warn('cloud msg failed, fallback local',err); }
+    }
+    try{
+      const rows=JSON.parse(localStorage.getItem(MSG_KEY)||'[]');
+      rows.push({id:Date.now(),name,content:text,created_at:new Date().toISOString()});
+      localStorage.setItem(MSG_KEY,JSON.stringify(rows));
+      e.target.reset(); toast('✦ 你的话已留在这颗星球上'); loadMsgs();
+    }catch(err){ toast('留言失败：'+(err.message||'请稍后再试')); }
+  })();
 });
 
 /* ---------- Generate a shareable letter image (Canvas) ---------- */
@@ -1416,28 +1494,55 @@ function renderWall(){
   $$('.note-like',wall).forEach(el=>el.addEventListener('click',()=>likeBless(el.dataset.id)));
 }
 const BLESS_KEY='ew_blessings';
+function blessLocal(){
+  try{ return JSON.parse(localStorage.getItem(BLESS_KEY)||'[]'); }catch(e){ return []; }
+}
 function loadBlessings(){
-  try{ allBless=JSON.parse(localStorage.getItem(BLESS_KEY)||'[]'); }
-  catch(e){ allBless=[]; }
-  renderWall();
+  allBless=blessLocal(); renderWall();   // 先本地渲染，避免白屏
+  FP.call('bless.list').then(rows=>{
+    allBless=rows||[]; renderWall();
+    if(FP.isUp()) localStorage.setItem(BLESS_KEY,JSON.stringify(allBless));
+  }).catch(()=>{ /* 保持本地数据 */ });
 }
 function likeBless(id){
   if(likedIds.has(String(id))){ toast('你已经为这条祝福点过赞啦'); return; }
   likedIds.add(String(id)); localStorage.setItem('ew_liked',JSON.stringify([...likedIds]));
-  const row=allBless.find(b=>String(b.id)===String(id));
-  if(row){ row.likes=(row.likes||0)+1; localStorage.setItem(BLESS_KEY,JSON.stringify(allBless)); }
-  renderWall(); toast('♥ 已点赞');
+  (async()=>{
+    let cloudOK=false;
+    if(await FP.readyP){
+      try{ await FP.call('bless.like',{id}); cloudOK=true; }
+      catch(err){ console.warn('cloud like failed',err); }
+    }
+    if(cloudOK){
+      const {data}=await FP.call('bless.list');
+      allBless=data||[]; localStorage.setItem(BLESS_KEY,JSON.stringify(allBless));
+      renderWall(); toast('♥ 已点赞 · 感谢你为这份心意加温');
+    }else{
+      const row=allBless.find(b=>String(b.id)===String(id));
+      if(row){ row.likes=(row.likes||0)+1; localStorage.setItem(BLESS_KEY,JSON.stringify(allBless)); }
+      renderWall(); toast('♥ 已点赞');
+    }
+  })();
 }
 $('#blessForm').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('#blessName').value.trim(),text=$('#blessText').value.trim();
   if(!name||!text)return;
-  try{
-    const rows=JSON.parse(localStorage.getItem(BLESS_KEY)||'[]');
-    rows.push({id:Date.now(),name,content:text,likes:0,created_at:new Date().toISOString()});
-    localStorage.setItem(BLESS_KEY,JSON.stringify(rows));
-    e.target.reset(); toast('✦ 祝福已贴上墙'); loadBlessings();
-  }catch(err){ toast('发布失败：'+(err.message||'请稍后再试')); }
+  (async()=>{
+    if(await FP.readyP){
+      try{
+        await FP.call('bless.create',{name,content:text});
+        e.target.reset(); toast('✦ 祝福已贴上墙 · 所有访客都能看到'); loadBlessings();
+        return;
+      }catch(err){ console.warn('cloud bless failed, fallback local',err); }
+    }
+    try{
+      const rows=JSON.parse(localStorage.getItem(BLESS_KEY)||'[]');
+      rows.push({id:Date.now(),name,content:text,likes:0,created_at:new Date().toISOString()});
+      localStorage.setItem(BLESS_KEY,JSON.stringify(rows));
+      e.target.reset(); toast('✦ 祝福已贴上墙'); loadBlessings();
+    }catch(err){ toast('发布失败：'+(err.message||'请稍后再试')); }
+  })();
 });
 
 /* ---------- seed demo data on first visit ---------- */
