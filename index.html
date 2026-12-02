@@ -275,6 +275,8 @@ section.sec{position:relative;z-index:2;padding:clamp(90px,12vw,170px) 0}
 .player-artist{font-size:13px;color:var(--muted);margin-bottom:28px;letter-spacing:.08em}
 .lyrics{height:120px;overflow:hidden;position:relative;margin-bottom:26px;
   -webkit-mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent)}
+.lyrics.static-lyrics{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.lyrics.static-lyrics .lyric-line{font-size:15px;line-height:1.95}
 .lyrics-inner{transition:transform .6s var(--ease)}
 .lyric-line{font-family:var(--serif);font-size:18px;line-height:2;color:var(--faint);transition:.4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lyric-line.active{color:var(--ink);font-size:20px}
@@ -353,10 +355,10 @@ section.sec{position:relative;z-index:2;padding:clamp(90px,12vw,170px) 0}
 .reveal-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;
   transform:rotateY(180deg);transition:transform 1s var(--ease)}
 .reveal-card.flipped .reveal-card-inner{transform:rotateY(0deg)}
+.reveal-card.no-anim .reveal-card-inner{transition:none}
 .card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden}
-.card-back{background:linear-gradient(135deg,#f3efe6,#e2dccd);border:1px solid var(--gold);display:grid;place-items:center}
-.card-back .back-emblem{width:150px;height:150px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;
-  font-family:var(--serif);font-size:52px;color:var(--accent);transform:rotate(45deg)}
+.card-back{background:#cfe0f4;border:1px solid var(--gold);overflow:hidden}
+.card-back .back-img{width:100%;height:100%;object-fit:cover;display:block}
 .card-front{transform:rotateY(180deg);border:2px solid var(--gold);background:#faf8f4;display:flex;flex-direction:column}
 .card-front.r-r{--rc:#b9c2cc;border-color:#b9c2cc}
 .card-front.r-sr{--rc:#c8a2ff;border-color:#c8a2ff;box-shadow:0 0 50px rgba(200,162,255,.35)}
@@ -631,7 +633,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
           <div class="pf-item" data-page-node-id="6wZK5Rhuonwyay0C5Gb6zL"><span class="pf-k" data-page-node-id="2I2VBVTgntE1Pe704tr7ZB">Height 身高</span><span class="pf-v" data-page-node-id="MvzlAtbDB4ycFDN5v0REcZ">178 cm<small data-page-node-id="66ADCBBEyCNW1KxNSJHGph">成长于河北唐山</small></span></div>
           <div class="pf-item" data-page-node-id="psaRS5AhzHx0LTXH2GRSni"><span class="pf-k" data-page-node-id="c1voOWnkomwPX1gequDQfV">粉丝名 / 应援色</span><span class="pf-v" data-page-node-id="wCdSjA2ngYdogIvkWcxFMQ">小野兽<small data-page-node-id="2NxDAok8BEfybmUaXri9lg">应援色 · 花叶黄</small></span></div>
           <div class="pf-item" data-page-node-id="ZtwWlhrCnGvBKkvwYjjxZA"><span class="pf-k" data-page-node-id="zEjZU3JJf1fkPQj7HGcq4h">本名</span><span class="pf-v" data-page-node-id="oUJ0DYQCT86L28cDEF964N">王旭光<small data-page-node-id="tzQDZiEvRwxHd3ORRJY6EC">艺名 王晨艺 / Even Wong</small></span></div>
-          <div class="pf-item" data-page-node-id="O0KgU8sPrxHA3dL3Ex4UAf"><span class="pf-k" data-page-node-id="MUGRtMIyWGqk063QG81QSw">职业</span><span class="pf-v" data-page-node-id="lLiYLhalH3dLxybaCcIAjh">歌手 · 舞者 · 演员<small data-page-node-id="KGt9F6ie2KIBZh7qtxHXpw">舞蹈教师 · 编舞 · 舞台剧</small></span></div>
+          <div class="pf-item" data-page-node-id="O0KgU8sPrxHA3dL3Ex4UAf"><span class="pf-k" data-page-node-id="MUGRtMIyWGqk063QG81QSw">职业</span><span class="pf-v" data-page-node-id="lLiYLhalH3dLxybaCcIAjh">歌手 · 舞者 · 演员</span></div>
           <div class="pf-item" data-page-node-id="xYLuu0uEoV1HsdgvTZjxy1"><span class="pf-k" data-page-node-id="rd9Tz4x7pZLC1bN2y7CHEW">代表作</span><span class="pf-v" data-page-node-id="LIYpCX65sarC013vJPLH5A">夜空彩虹<small data-page-node-id="9SELi1TwAX1Z2YQyIeXSLy">麋鹿 · WAY UP · i,SPARK</small></span></div>
         </div>
         <div class="about-note" data-page-node-id="FNOC3KfHKrJlBut8fCeq18">
@@ -681,12 +683,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
       <input type="file" id="galUpload" accept="image/*" hidden data-page-node-id="0l0CwkZp93U4sxHdPdY2Ds">
     </div>
     <div class="tabs reveal delay-1" id="galTabs" data-page-node-id="stCaUFXYkFFdWMian5s2HG">
-      <button class="tab active" data-cat="all" data-page-node-id="9Pd2A8Y16PkBYPZbovffVL">全部 All</button>
-      <button class="tab" data-cat="stage" data-page-node-id="7pxYcIdq4U4jmmuWWbot8T">舞台 Stage</button>
-      <button class="tab" data-cat="airport" data-page-node-id="PD9BSYR4UxtPgrkVnGD8xn">机场 Airport</button>
-      <button class="tab" data-cat="bts" data-page-node-id="hk3HEdYh8yFXCgjI2gisaz">花絮 BTS</button>
-      <button class="tab" data-cat="selfie" data-page-node-id="n5ueoFXbfcy7CCSW3RR3Ta">自拍 Selfie</button>
-      <button class="tab" data-cat="fan" data-page-node-id="2pcEEAibSYBF3wQwHkQGF3">粉丝上传 Fan</button>
+      <button class="tab active" data-cat="all" data-page-node-id="9Pd2A8Y16PkBYPZbovffVL">全部 ALL</button>
+      <button class="tab" data-cat="fan" data-page-node-id="2pcEEAibSYBF3wQwHkQGF3">粉丝上传 FAN</button>
     </div>
     <div class="gal-grid" id="galGrid" data-page-node-id="FnU48uhbdYUNpsxjyWDVeX"></div>
   </div>
@@ -753,7 +751,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
         <div class="deck-card" data-page-node-id="dW1Ol1T3Z73rdew44CDvEL"><img class="mini-photo" src="img/card-09.png" alt="" data-page-node-id="hk9ihoPvbkwVqkA8Xkud79"><div class="mini-grad" data-page-node-id="qOEfsoAQVIqy7FBFrxrur5"></div></div>
       </div>
       <div class="draw-cta" data-page-node-id="CXTNWMTBAD4x3BnZQiia3p">
-        <p data-page-node-id="bxv3GSHLRaH8tyDEmpT36o">按下抽取，随机获得一张专属小卡。12 张真实物料，裁成 2:3 收藏尺寸，collect them all.</p>
+        <p data-page-node-id="bxv3GSHLRaH8tyDEmpT36o">按下抽取，随机获得一张专属小卡。collect them all.</p>
         <button class="btn-draw" id="drawBtn" data-page-node-id="9CEeTKjQhQyaO6OHZp1ni5">✦ 抽取一张小卡</button>
         <div class="draw-stat" data-page-node-id="f1rumhaIJDBNFIMo9JW5cG">今日已抽 <b id="drawCount" data-page-node-id="YSDFQG1cDYkJ31gUFgPzQg">0</b> 次 · 已收集 <b id="collCount" data-page-node-id="NlbZygRl7IZGyx1z9DXHAK">0</b> 种</div>
       </div>
@@ -848,7 +846,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
   <div style="display:flex;flex-direction:column;align-items:center;max-width:92vw" data-page-node-id="Pk8huocY1JCMIZtvuFJizj">
     <div class="reveal-card" id="revealCard" data-page-node-id="5rnpu0dMNjDWBS8hLwKpM7">
       <div class="reveal-card-inner" data-page-node-id="IeCk7ofGBKD9z7IYCzWuHM">
-        <div class="card-face card-back" data-page-node-id="vp2ziL5lGHQXt8xQ4gtzUN"><div class="back-emblem" data-page-node-id="5MGnhpRcrAhNpzz3p4kAGm">E</div></div>
+        <div class="card-face card-back" data-page-node-id="vp2ziL5lGHQXt8xQ4gtzUN"><img class="back-img" src="img/card-back.jpg" alt="Even Wong · Winter is coming" data-page-node-id="5MGnhpRcrAhNpzz3p4kAGm"></div>
         <div class="card-face card-front" id="cardFront" data-page-node-id="2jsaA5L79HFZLVbac3JG1t">
           <div class="card-photo" id="cardPhoto" data-page-node-id="POkporslQMHGxrExLsS9hf"></div>
           <div class="card-info" data-page-node-id="cVLShdW2HBUXIsRAA2N8cJ">
@@ -1235,11 +1233,14 @@ function loadTrack(autoplay){
   if(autoplay&&!playing)togglePlay();
 }
 function renderLyrics(){
-  const t=TRACKS[trIdx];
+  const t=TRACKS[trIdx],box=$('#lyricsInner').parentElement;
   if(!t.lyrics||!t.lyrics.length){
-    $('#lyricsInner').innerHTML=`<div class="lyric-line active">♪ 完整歌词与正版音频 · 点击曲目或下方按钮前往 QQ 音乐</div>`;
+    box.classList.add('static-lyrics');
+    const more=["Wake body up","Wake up wake up wake up","Who's the shining star","Show up show up show up","呼口气","放松你的身体","也放过你的神经","想邀你跳支舞may I"];
+    $('#lyricsInner').innerHTML=`<div class="lyric-line active">♪ 完整歌词与正版音频 · 点击曲目或下方按钮前往 QQ 音乐</div>`+more.map(l=>`<div class="lyric-line">${l}</div>`).join('');
     return;
   }
+  box.classList.remove('static-lyrics');
   $('#lyricsInner').innerHTML=TRACKS[trIdx].lyrics.map((l,i)=>`<div class="lyric-line ${i===0?'active':''}">${l}</div>`).join('');
 }
 function updateLyrics(){
@@ -1355,8 +1356,21 @@ function showCard(c,animate=true){
   $('#cardSeries').textContent=c.s||'Planet Series';
   const rc=$('#revealCard');
   cardModal.classList.add('show');document.body.classList.add('locked');
-  rc.classList.remove('flipped');
-  setTimeout(()=>rc.classList.add('flipped'),animate?120:0);
+  if(animate){
+    // 1) 先立即定格卡背（无过渡）
+    rc.classList.add('no-anim');
+    rc.classList.add('flipped');
+    void rc.offsetWidth;
+    rc.classList.remove('no-anim');
+    // 2) 稍作停顿后翻开照片卡面，定格展示
+    setTimeout(()=>rc.classList.remove('flipped'), 750);
+  }else{
+    // 收藏册回看：直接定格卡面
+    rc.classList.add('no-anim');
+    rc.classList.remove('flipped');
+    void rc.offsetWidth;
+    rc.classList.remove('no-anim');
+  }
   if(c.rarity==='ssr')toast('✦ SSR！欧气爆棚！');
   else if(c.rarity==='sr')toast('✦ SR！很稀有的相遇');
 }
