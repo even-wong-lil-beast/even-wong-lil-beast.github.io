@@ -227,6 +227,64 @@ section.sec{position:relative;z-index:2;padding:clamp(90px,12vw,170px) 0}
   color:var(--muted);padding:30px;border:1px dashed var(--line);cursor:pointer;transition:.35s}
 .gal-more:hover{color:var(--accent);border-color:var(--accent)}
 
+
+/* ============ VIDEOS / 视频物料 ============ */
+#videos{background:var(--bg-2)}
+.vid-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:22px 24px;margin:34px 0;
+  border:1px solid var(--line);background:rgba(143,156,18,.03)}
+.vid-form input,.vid-form select{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--bg);
+  font-family:var(--sans);font-size:12px;color:var(--ink);outline:none;transition:.3s;border-radius:2px}
+.vid-form input:focus,.vid-form select:focus{border-color:var(--accent)}
+.vid-form .wide{grid-column:1/-1}
+.vid-form small{grid-column:1/-1;font-size:10px;color:var(--muted);letter-spacing:.08em;line-height:1.8}
+.vid-form button{grid-column:1/-1;padding:14px;background:var(--ink);color:var(--bg);font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:.35s}
+.vid-form button:hover{background:var(--accent);color:#fff}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vid-card{border:1px solid var(--line);background:var(--bg);overflow:hidden;cursor:pointer;transition:.4s var(--ease)}
+.vid-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 16px 36px rgba(50,40,35,.13)}
+.vid-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-3)}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:.5s var(--ease)}
+.vid-card:hover .vid-thumb img{filter:grayscale(0);transform:scale(1.05)}
+.vid-thumb .ph{width:100%;height:100%;display:grid;place-items:center;gap:8px;
+  background:repeating-linear-gradient(45deg,#e7e2d4,#e7e2d4 12px,#ded8c8 12px,#ded8c8 24px);color:var(--muted)}
+.vid-thumb .ph i{font-style:normal;font-family:var(--serif);font-size:44px;color:var(--accent);line-height:1}
+.vid-thumb .ph span{font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+.vid-thumb .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:40px;
+  background:rgba(31,33,24,.22);transition:.35s}
+.vid-card:hover .vid-thumb .play{background:rgba(143,156,18,.38)}
+.vid-thumb .plat{position:absolute;top:12px;left:12px;z-index:2;font-size:9px;letter-spacing:.16em;
+  padding:4px 9px;background:rgba(250,249,244,.94);color:var(--ink)}
+.vid-info{padding:16px 16px 18px}
+.vid-info b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;margin-bottom:8px;line-height:1.4}
+.vid-info small{font-size:10px;color:var(--muted);letter-spacing:.06em}
+.vid-empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--muted);font-size:12px;
+  letter-spacing:.1em;border:1px dashed var(--line)}
+
+/* video modal */
+#videoModal{position:fixed;inset:0;z-index:620;background:rgba(20,18,16,.95);backdrop-filter:blur(16px);
+  display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;padding:20px}
+#videoModal.show{display:flex;opacity:1}
+.vm-box{position:relative;width:min(94vw,1000px)}
+.vm-frame{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.vm-frame iframe,.vm-frame video{width:100%;height:100%;border:0;display:block}
+.vm-note{height:100%;display:grid;place-items:center;text-align:center;color:#f3efe9;line-height:2;padding:30px;font-size:14px}
+.vm-note a{color:var(--accent-2);letter-spacing:.1em}
+.vm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.vm-bar h3{font-family:var(--serif);font-size:22px;color:#faf8f4;font-weight:400;margin:0}
+.vm-bar a{font-size:11px;color:var(--accent-2);letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.vm-close{position:absolute;top:-46px;right:0;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:17px;background:transparent}
+.vm-close:hover{background:var(--accent);border-color:var(--accent)}
+
+/* quotes with source links */
+.quotes-grid blockquote{cursor:pointer;transition:.35s var(--ease)}
+.quotes-grid blockquote:hover{border-color:var(--gold);transform:translateY(-3px)}
+.quotes-grid .q-link{display:inline-block;margin-top:14px;text-decoration:none}
+.quotes-grid .q-link cite{color:var(--accent);transition:.3s}
+.quotes-grid .q-link:hover cite{color:var(--ink)}
+.quotes-grid .q-link .arrow{font-family:var(--sans);font-size:11px;margin-left:6px}
+
 /* ============ LIGHTBOX ============ */
 #lightbox{position:fixed;inset:0;z-index:500;background:rgba(28,24,22,.94);backdrop-filter:blur(14px);
   display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}
@@ -569,6 +627,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
       <a href="#about" data-page-node-id="TJmAWsD8w0CcU8GEEJP9cr">Profile</a>
       <a href="#timeline" data-page-node-id="h2ov8hFBgvsEKfkr5HT04q">Timeline</a>
       <a href="#gallery" data-page-node-id="H0R9LJPS3yDJe78j4gSYHV">Gallery</a>
+      <a href="#videos">Videos</a>
       <a href="#music" data-page-node-id="1PKYkaYTtjxeOBeqFjyjak">Music</a>
       <a href="#cards" data-page-node-id="GXqW6onjcl8ETInqiZGAuh">Cards</a>
       <a href="#letters" data-page-node-id="T7h4gmktGka8mPMtwCKk0v">Letters</a>
@@ -660,8 +719,11 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
         <div class="tl-item" data-page-node-id="c0DkbAn34HPmnGVjFctQwb"><span class="tl-dot" data-page-node-id="dCeJR94rMQJm40WX9SzM17"></span><div class="tl-year" data-page-node-id="7GjQT9v0fccTICqJEoPMXt">2016</div><div class="tl-title" data-page-node-id="PCfDOpA5bMvoWJeg41TmHU">齐舞冠军</div><div class="tl-desc" data-page-node-id="ParQ97LlYFtrkFCGfsEGgG">获 Dance Vision 齐舞大赛第一名、Arena 齐舞大赛第五名，实力崭露头角。</div><span class="tl-tag" data-page-node-id="570WCxNwWXZVWLGDJzPTI2">Award</span></div>
         <div class="tl-item" data-page-node-id="CHLmv4TGMVDbbPfrCO8dPC"><span class="tl-dot" data-page-node-id="lP7kPnXOQW4dY4BQb0tPLG"></span><div class="tl-year" data-page-node-id="oN8DYzBo0NzXspFRgif3L3">2019</div><div class="tl-title" data-page-node-id="RTfHvNRuI1mGwuZhvx25SF">创造营首A · 正式出道</div><div class="tl-desc" data-page-node-id="KtnAH8LV0wBPCEinIr9DGn">参加《创造营2019》获首位 A 等级学员；8月19日发行首张同名EP《EVEN WONG》正式出道，主打《夜空彩虹》。</div><span class="tl-tag" data-page-node-id="KOzQXgM8eqQWVyXbLnQMpz">Debut</span></div>
         <div class="tl-item" data-page-node-id="KFMfby1QqfFX4DNLt1saOY"><span class="tl-dot" data-page-node-id="bOqyZUzFPvMrJAezom54vV"></span><div class="tl-year" data-page-node-id="aXH9M3PfUKYRTaHI2v5FCX">2020</div><div class="tl-title" data-page-node-id="wTzPvuk8maPxiAdjnO2Tvs">WILD 系列专辑</div><div class="tl-desc" data-page-node-id="dGhe66i8rYvEBUoS2FUpPU">发行《WILD:里》《WILD:予》，演唱《WAY UP》《HOLD U》；加盟《哈哈哈哈哈》并演唱插曲《追赶彩虹》。</div><span class="tl-tag" data-page-node-id="9HZxqbvhR6613TYweFnSaJ">Album</span></div>
+        <div class="tl-item"><span class="tl-dot"></span><div class="tl-year">2022—23</div><div class="tl-title">「晨境式」音乐会</div><div class="tl-desc">开启「晨境式」系列音乐会，先后登陆<b>成都</b>（2022.07）、<b>杭州</b>（2023.03）、<b>广州</b>（2023.04），以近距离舞台与歌迷见面。</div><span class="tl-tag">Livehouse</span></div>
         <div class="tl-item" data-page-node-id="ai9qWWzdlcH4uF6ske7mx5"><span class="tl-dot" data-page-node-id="O3kNhHfaZIJU30Fc5okY5K"></span><div class="tl-year" data-page-node-id="DaH1Bb1apMQmUzb7dMYHMN">2023</div><div class="tl-title" data-page-node-id="r4gLXVJq8ZLYAtQgUXODjw">i,SPARK</div><div class="tl-desc" data-page-node-id="eaDA7vI3moJQDPpEmJXzHB">发行专辑《i,SPARK》，收录《悻悻》《呼呼》《喵呜喵呜》等作品，音乐风格持续进化。</div><span class="tl-tag" data-page-node-id="ZTpVeniNmK5yRPEveKRozR">Album</span></div>
+        <div class="tl-item"><span class="tl-dot"></span><div class="tl-year">2023—24</div><div class="tl-title">「亦是花火」巡演</div><div class="tl-desc">「亦是花火」个人巡演从<b>上海</b>（12.24）启程，走过<b>成都</b>（01.20）、<b>广州</b>（04.05）、<b>武汉</b>（05.25）、<b>南京</b>（08.25），收官<b>北京</b>（09.22 生日场）。主题取自同名新专辑，寓意平凡瞬间的绽放。</div><span class="tl-tag">Tour · 6 城</span></div>
         <div class="tl-item" data-page-node-id="CCAFBOWmeJR3Xh0AmzlFhj"><span class="tl-dot" data-page-node-id="DBl71iZfZ8DhNivvXJjP6a"></span><div class="tl-year" data-page-node-id="YMDdtFn3AW01tspVcApBMD">2025</div><div class="tl-title" data-page-node-id="7aO5nSGmEu2Dxges1mqgyh">五年之约</div><div class="tl-desc" data-page-node-id="pDbmVfO2QAkBB2iAMiwoaT">发行《去野（五年之约版）》《plume（羽）》《火花（Golden Ver.）》等单曲。</div><span class="tl-tag" data-page-node-id="8UorLeahR3EejlS7l5CeS9">Single</span></div>
+        <div class="tl-item"><span class="tl-dot"></span><div class="tl-year">2025</div><div class="tl-title">「JU2G7E—丛」巡演</div><div class="tl-desc">以生日为序章开启「JU2G7E—丛」个人巡演，走过<b>北京</b>（09.21）、<b>西安</b>（10.25）、<b>重庆</b>（11.22）、<b>杭州</b>（12.20）。「破晓丛生，万物有灵」。</div><span class="tl-tag">Tour · 4 城</span></div>
         <div class="tl-item" data-page-node-id="UrrbJMB0FgD4jV8T6Bvb2q"><span class="tl-dot" data-page-node-id="hR8FI5KLRYocy78ljlgR0l"></span><div class="tl-year" data-page-node-id="Vfgtl6qTIsiuqYDCgBtyrV">2026</div><div class="tl-title" data-page-node-id="0EZkw34XjiOWiWAQ49MRGD">WHELPHOOD 巡演</div><div class="tl-desc" data-page-node-id="DdYC2nSSpKliZWM3TyDOep">9月发行新专辑《W/HELP》；启动「WHELPHOOD」个人巡演，北京、深圳、上海、青岛等城市开唱。</div><span class="tl-tag" data-page-node-id="HQr1Oe1RkC3zLWpqCAltGb">Tour</span></div>
         <div class="tl-item"><span class="tl-dot"></span><div class="tl-year">2026</div><div class="tl-title">舞台剧 · 双剧登台</div><div class="tl-desc">鼓楼西戏剧《伊尼西曼岛的瘸子》饰演<b>比利</b>，完成舞台剧首秀；北京天桥艺术中心《聂隐娘》饰演<b>磨镜少年</b>，以演员身份叩开剧场之门。</div><span class="tl-tag">Stage Play</span></div>
       </div>
@@ -690,11 +752,38 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
   </div>
 </section>
 
+<!-- VIDEOS -->
+<section id="videos" class="sec" data-page-node-id="VIDSECTION">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">04 / VIDEOS</div><h2>影像<em>物料</em></h2></div>
+      <div class="meta"><p>粉丝拍摄 · 舞台直拍 · 幕后花絮<br>分享你镜头里的小野兽，和大家一起看。</p></div>
+    </div>
+    <form class="vid-form reveal delay-1" id="vidForm">
+      <input id="vidTitle" placeholder="视频标题" maxlength="60" required>
+      <input id="vidName" placeholder="你的昵称（可选）" maxlength="20">
+      <select id="vidPlatform" required>
+        <option value="bilibili">哔哩哔哩 Bilibili</option>
+        <option value="douyin">抖音 Douyin</option>
+        <option value="weibo">微博视频</option>
+        <option value="youtube">YouTube</option>
+        <option value="qq">腾讯视频 / QQ</option>
+        <option value="other">其他平台 / 直链视频</option>
+      </select>
+      <input id="vidCover" placeholder="封面图片链接（可选，留空自动生成）" maxlength="500">
+      <input class="wide" id="vidUrl" placeholder="粘贴分享链接（B站/抖音/微博/YouTube/腾讯视频，或 mp4 直链）" maxlength="500" required>
+      <small>视频由原平台托管，站点只做聚合展示；版权与内容由发布平台及原作者负责。</small>
+      <button type="submit">✦ 发布视频物料</button>
+    </form>
+    <div class="vid-grid reveal delay-2" id="vidGrid"></div>
+  </div>
+</section>
+
 <!-- MUSIC -->
 <section id="music" class="sec" data-page-node-id="oDL2b801LeLQUe2t2gB8Es">
   <div class="wrap" data-page-node-id="hFoAh6Yza8flzcUWe4ahN6">
     <div class="sec-head reveal" data-page-node-id="FUfhOHqryQ58NjNxFEAtoC">
-      <div data-page-node-id="BTt2A6Di3CFFXTPDcFpRkE"><div class="sec-num" data-page-node-id="YRh08IUypudUJDhIzUDYxH">04 / MUSIC</div><h2 data-page-node-id="6VU63yCc2dx52CYULUv7uK">声音<em data-page-node-id="I6ctwaJZKwIJJW03KCNmWy">宇宙</em></h2></div>
+      <div data-page-node-id="BTt2A6Di3CFFXTPDcFpRkE"><div class="sec-num" data-page-node-id="YRh08IUypudUJDhIzUDYxH">05 / MUSIC</div><h2 data-page-node-id="6VU63yCc2dx52CYULUv7uK">声音<em data-page-node-id="I6ctwaJZKwIJJW03KCNmWy">宇宙</em></h2></div>
       <div class="meta" data-page-node-id="L4nSVZNvZEENYamcGTr4gw"><p data-page-node-id="qA9QhcFzdVVbzwRMpkRjSG">七首官方代表作 · 点击曲目直达 QQ 音乐正版。<br data-page-node-id="87A1GAXjE5ouJhPoOB6cfG">让旋律替我说出那些没能说出口的话。</p></div>
     </div>
     <div class="music-grid" data-page-node-id="gF0pLbgsO969NaC72kkWxJ">
@@ -724,12 +813,15 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
     <div class="quotes reveal delay-3" data-page-node-id="zcxHhnO22uZYYMslqdWdic">
       <div class="quotes-title" data-page-node-id="i9iSZJ8hSAW2M5b0nrLewI"><span class="sec-num" data-page-node-id="JFnqLBLugZRUVMSkwFB1Qv">IN HIS WORDS</span><h3 data-page-node-id="Hkn0lfV1Fb8FIHxAMgRVuu">他说 · 采访语录</h3></div>
       <div class="quotes-grid" data-page-node-id="Mk2p6SVPNxfIqKvvNw88H7">
-        <blockquote data-page-node-id="ILVkDWzQBcpWW3cp4UgiKW">“我很需要背后的一股力量，包括所有喜欢我的人。”<cite data-page-node-id="fkZZfdqEM1KWvrd3SiGBK8">— Vogue Me 采访</cite></blockquote>
-        <blockquote data-page-node-id="6rlUUiCungbVtIkaLom5UA">“我听到有人喊我的名字，哪里喊我我就看哪里。”<cite data-page-node-id="AawRmgiBZC9F5wEuEwlMBt">— 创造营2019 首次公演</cite></blockquote>
-        <blockquote data-page-node-id="efF70aYPTFrvURrWGz5crS">“相识、相知、相守，这是我和小野兽之间的三个词。”<cite data-page-node-id="yIdpbpnSU7mszDaKKYGJxA">— 网易云音乐人直播</cite></blockquote>
-        <blockquote data-page-node-id="HXDFoddbN2A57vA3a6S4CE">“王老师喜欢小野兽吗？…我不喜欢，我爱你们。”<cite data-page-node-id="3RO0BUGKvuqsPxZNtGBUEc">— 网易云音乐人直播</cite></blockquote>
-        <blockquote data-page-node-id="6dwfRSNXRWpZMt51Je7v2t">“世事哪能尽如晨艺，但求无愧小野兽之心。”<cite data-page-node-id="21m1YRDzTkACsqRIH1cCRA">— 回归微博</cite></blockquote>
-        <blockquote data-page-node-id="HIGms36ZL8oHvpvaEm9sSN">“被蒙住双眼别忘了梦吧，被夺走表情别忘了笑啊。”<cite data-page-node-id="avh0WAnVXfAPFAiPclHhN8">— 《WILD》创作自述</cite></blockquote>
+        <blockquote><p>“如果有些东西没有展现出来，舞蹈会帮我把话说完。”</p><a class="q-link" href="https://c.m.163.com/news/a/HOD1IP2V00039B2C.html" target="_blank" rel="noopener"><cite>— 网易娱乐《娱乐新鲜派》专访<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“成为艺人之后，我就一定要提高自己的审美还有技术，反正就是要一直学习和努力。”</p><a class="q-link" href="https://c.m.163.com/news/a/HOD1IP2V00039B2C.html" target="_blank" rel="noopener"><cite>— 网易娱乐《娱乐新鲜派》专访<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“尽人事，听天命，毕竟到头来自己能控制的也还是自己本身。”</p><a class="q-link" href="https://m.163.com/dy/article/G0VR594B0517BD18.html" target="_blank" rel="noopener"><cite>— 网易娱乐《王晨艺：渐入佳境》<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“我希望自己 Keep real，能够永远待人真诚。”</p><a class="q-link" href="https://m.163.com/dy/article/G0VR594B0517BD18.html" target="_blank" rel="noopener"><cite>— 网易娱乐《王晨艺：渐入佳境》<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“艺人和粉丝之间是互相成就的一个存在。你的作品会给他能量，他的喜欢也能给你力量。”</p><a class="q-link" href="https://www.163.com/dy/article/FUA6AJ8D0517C3IH.html" target="_blank" rel="noopener"><cite>— 《星月SHOW》专访<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“以前我执着于导演 MV，希望我自己歌曲的 MV 一定要有一次是自己导演。”</p><a class="q-link" href="https://c.m.163.com/news/a/HP70BPE500039B2C.html" target="_blank" rel="noopener"><cite>— 网易娱乐《理解舞蹈的情绪》<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“我穿我喜欢——把喜欢的穿在身上。”</p><a class="q-link" href="http://t.cn/A6AivtqF" target="_blank" rel="noopener"><cite>— 网易时尚专访<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“我很需要背后的一股力量，包括所有喜欢我的人。”</p><a class="q-link" href="https://weibo.com/u/5216514740" target="_blank" rel="noopener"><cite>— 王晨艺微博<span class="arrow">↗</span></cite></a></blockquote>
+        <blockquote><p>“我很善于抛开自己的内心和小野兽聊天，我们会一起成长。”</p><a class="q-link" href="https://baike.baidu.com/item/%E7%8E%8B%E6%99%A8%E8%89%BA/736134" target="_blank" rel="noopener"><cite>— 和仕人物专访<span class="arrow">↗</span></cite></a></blockquote>
       </div>
       <p class="quotes-note" data-page-node-id="s9WOmeDc6GQRNqzfXZbgel">♪ 歌曲与采访音频受版权保护，暂未内嵌；点击上方链接前往官方平台收听。</p>
     </div>
@@ -740,7 +832,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
 <section id="cards" class="sec" data-page-node-id="LHi2EZZ2N9HzIReScOyZR4">
   <div class="wrap" data-page-node-id="b03HRpQ9aBoK6qkE4AjghP">
     <div class="sec-head reveal" data-page-node-id="lszEmnRFiBWw4AyrpF54QB">
-      <div data-page-node-id="5dfwNWH4HbkWWspeHnChXi"><div class="sec-num" data-page-node-id="NGPLtpTCnNIaTJ3Ap0X2JV">05 / COLLECTION</div><h2 data-page-node-id="gt7nETAJ75Cv940qDiWD1A">抽取<em data-page-node-id="HL2UyLuakXoh7z5bJyD8VX">小卡</em></h2></div>
+      <div data-page-node-id="5dfwNWH4HbkWWspeHnChXi"><div class="sec-num" data-page-node-id="NGPLtpTCnNIaTJ3Ap0X2JV">06 / COLLECTION</div><h2 data-page-node-id="gt7nETAJ75Cv940qDiWD1A">抽取<em data-page-node-id="HL2UyLuakXoh7z5bJyD8VX">小卡</em></h2></div>
       <div class="meta" data-page-node-id="8estnlfqBGmdywC0XWFZvq"><p data-page-node-id="kXDAmaSn3NOGiTXmpO1W1l">每一次点击，都是一张未知的相遇。<br data-page-node-id="foUr30lnno30r7ZHH1HSYH">稀有度随机， collect them all.</p></div>
     </div>
     <div class="cards-stage reveal delay-1" data-page-node-id="VnsstHvsfSi34WOuTok2vh">
@@ -767,7 +859,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
 <section id="letters" class="sec" data-page-node-id="D2cfzpHEVdIDOfMZpqkL3q">
   <div class="wrap" data-page-node-id="jY5d5RCj9s90xXLug9aDvv">
     <div class="sec-head reveal" data-page-node-id="ncM7WDwGi0mvMCUWepFPGT">
-      <div data-page-node-id="BQcfhnwpf7WDW2eXuwNgOv"><div class="sec-num" data-page-node-id="TDBqb6HPZc2jQoYiiyhJrC">06 / LETTERS</div><h2 data-page-node-id="OShDAVR2354OtPNEcpPlUS">写信<em data-page-node-id="i3e6vra8Ru3Ul28mAvvB94">给你</em></h2></div>
+      <div data-page-node-id="BQcfhnwpf7WDW2eXuwNgOv"><div class="sec-num" data-page-node-id="TDBqb6HPZc2jQoYiiyhJrC">07 / LETTERS</div><h2 data-page-node-id="OShDAVR2354OtPNEcpPlUS">写信<em data-page-node-id="i3e6vra8Ru3Ul28mAvvB94">给你</em></h2></div>
       <div class="meta" data-page-node-id="MOxY8tFZKgn9lD5OAP6bca"><p data-page-node-id="AfduFDkUJ7rSWSynduFtPH">有些话，想当面说却说不出口。<br data-page-node-id="WrUY9RBX0F2lb2ms9Dl6P0">那就写下来，留在这颗星球上。</p></div>
     </div>
     <div class="letter-grid" data-page-node-id="GF9EwINsp3EhHoi0VhY9oO">
@@ -861,6 +953,15 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);position:relative;z-
       <button class="again" id="drawAgain" data-page-node-id="uYmvGZCjFyrNMXa78uujKA">✦ 再抽一张</button>
       <button id="closeCard" data-page-node-id="XXdloUwI0X8MSDwu1ZQKKM">收进收藏册</button>
     </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal">
+  <div class="vm-box">
+    <button class="vm-close" id="vmClose" aria-label="关闭">✕</button>
+    <div class="vm-frame" id="vmFrame"></div>
+    <div class="vm-bar"><h3 id="vmTitle"></h3><a id="vmOpen" href="#" target="_blank" rel="noopener">在原平台观看 ↗</a></div>
   </div>
 </div>
 
@@ -1065,6 +1166,84 @@ $('#bgmToggle').addEventListener('click',()=>{
   $('#bgmToggle').classList.toggle('on',bgmOn);
   toast(bgmOn?'♪ 背景音乐已开启':'♪ 背景音乐已关闭');
 });
+
+
+/* ---------- VIDEOS (shared cloud, iframe-bridge) ---------- */
+const VID_KEY='ew_videos';
+const VID_PLATFORM={bilibili:'BILIBILI',douyin:'DOUYIN',weibo:'WEIBO',youtube:'YOUTUBE',qq:'TENCENT VIDEO',other:'VIDEO'};
+let vidRows=[];
+function escUrl(u){return String(u||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function vidEmbed(v){
+  const url=String(v.url||'').trim(); let m;
+  if((m=url.match(/BV[0-9A-Za-z]{10}/)))
+    return {html:`<iframe src="https://player.bilibili.com/player.html?bvid=${m[0]}&autoplay=1&high_quality=1" scrolling="no" frameborder="no" allowfullscreen></iframe>`,open:url};
+  if((m=url.match(/[?&/](?:aid|av)=?(\d+)/i)))
+    return {html:`<iframe src="https://player.bilibili.com/player.html?aid=${m[1]}&autoplay=1" scrolling="no" frameborder="no" allowfullscreen></iframe>`,open:url};
+  if((m=url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)))
+    return {html:`<iframe src="https://www.youtube.com/embed/${m[1]}?autoplay=1" frameborder="0" allowfullscreen></iframe>`,open:url};
+  if(/\.(mp4|webm|ogg)(\?|$)/i.test(url))
+    return {html:`<video src="${escUrl(url)}" controls autoplay playsinline></video>`,open:url};
+  const safe=escUrl(url);
+  return {html:`<div class="vm-note"><div>该平台视频需在原页面观看<br><a href="${safe}" target="_blank" rel="noopener">前往观看 ↗</a></div></div>`,open:url};
+}
+function renderVideos(){
+  const grid=$('#vidGrid');
+  if(!vidRows.length){grid.innerHTML=`<div class="vid-empty">还没有视频物料，来分享你镜头里的晨艺吧 ✦</div>`;return;}
+  grid.innerHTML=vidRows.map((v,i)=>{
+    const thumb=v.cover?`<img src="${escUrl(v.cover)}" alt="" loading="lazy">`
+      :`<div class="ph"><i>▶</i><span>VIDEO</span></div>`;
+    return `<div class="vid-card" data-i="${i}">
+      <div class="vid-thumb">${thumb}<span class="plat">${esc(VID_PLATFORM[v.platform]||'VIDEO')}</span><span class="play">▶</span></div>
+      <div class="vid-info"><b>${esc(v.title||'未命名视频')}</b><small>by ${esc(v.name||'一位小野兽')} · ${new Date(v.created_at||Date.now()).toLocaleDateString('zh-CN')}</small></div>
+    </div>`;
+  }).join('');
+  $$('.vid-card',grid).forEach(el=>el.addEventListener('click',()=>openVideo(vidRows[+el.dataset.i])));
+}
+function loadVideos(){
+  FP.call('videos.list').then(rows=>{
+    vidRows=(rows||[]).filter(r=>r&&r.url);renderVideos();
+  }).catch(()=>{
+    let rows=[];try{rows=JSON.parse(localStorage.getItem(VID_KEY)||'[]');}catch(e){}
+    vidRows=rows;renderVideos();
+  });
+}
+function openVideo(v){
+  const e=vidEmbed(v);
+  $('#vmFrame').innerHTML=e.html;
+  $('#vmTitle').textContent=v.title||'视频物料';
+  $('#vmOpen').href=e.open;
+  $('#videoModal').classList.add('show');document.body.classList.add('locked');
+}
+function closeVideo(){
+  $('#videoModal').classList.remove('show');document.body.classList.remove('locked');$('#vmFrame').innerHTML='';
+}
+$('#vidForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const title=$('#vidTitle').value.trim().slice(0,60);
+  const name=$('#vidName').value.trim().slice(0,20);
+  const platform=$('#vidPlatform').value;
+  const cover=$('#vidCover').value.trim().slice(0,500);
+  const url=$('#vidUrl').value.trim().slice(0,500);
+  if(!title||!url)return;
+  if(!/^https?:\/\//i.test(url)){toast('请填写以 http(s) 开头的分享链接');return;}
+  toast('正在发布…');
+  const row={name:name||'一位小野兽',title,platform,cover,url,created_at:new Date().toISOString()};
+  let ok=false;
+  if(await FP.readyP){
+    try{await FP.call('videos.create',row);ok=true;}catch(err){console.warn('cloud video create failed',err);}
+  }
+  if(ok){toast('✦ 发布成功 · 所有访客都能看到啦');}
+  else{
+    let rows=[];try{rows=JSON.parse(localStorage.getItem(VID_KEY)||'[]');}catch(err){}
+    rows.unshift(row);if(rows.length>60)rows.length=60;
+    localStorage.setItem(VID_KEY,JSON.stringify(rows));
+    toast('✦ 已发布（保存在当前浏览器）');
+  }
+  e.target.reset();loadVideos();
+});
+$('#vmClose').addEventListener('click',closeVideo);
+$('#videoModal').addEventListener('click',e=>{if(e.target===$('#videoModal'))closeVideo();});
+loadVideos();
 
 /* ---------- GALLERY ---------- */
 /* 官方物料占位（可替换为微博图床直链；微博有防盗链，故默认用可稳定加载的图） */
