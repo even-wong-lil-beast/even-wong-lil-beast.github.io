@@ -1199,12 +1199,13 @@ function renderVideos(){
   }).join('');
   $$('.vid-card',grid).forEach(el=>el.addEventListener('click',()=>openVideo(vidRows[+el.dataset.i])));
 }
-function loadVideos(){
+function loadVideos(isRetry){
   FP.call('videos.list').then(rows=>{
     vidRows=(rows||[]).filter(r=>r&&r.url);renderVideos();
   }).catch(()=>{
     let rows=[];try{rows=JSON.parse(localStorage.getItem(VID_KEY)||'[]');}catch(e){}
     vidRows=rows;renderVideos();
+    if(!isRetry)setTimeout(()=>loadVideos(true),8000);
   });
 }
 function openVideo(v){
